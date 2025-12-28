@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTV - أكبر مكتبة أفلام ومسلسلات</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header IMDb Style -->
+    <header class="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="logo">
+                    <i class="fas fa-clapperboard"></i>
+                    <span>MTV</span>
+                </div>
+                <div class="header-search">
+                    <input type="text" id="globalSearch" placeholder="ابحث عن أفلام، مسلسلات، ممثلين...">
+                    <button onclick="globalSearch()"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="header-actions">
+                    <a href="#" class="upload-btn" onclick="toggleUploadModal()">
+                        <i class="fas fa-upload"></i> رفع محتوى
+                    </a>
+                    <a href="#" class="admin-btn" onclick="toggleAdmin()">
+                        <i class="fas fa-cog"></i> إدارة
+                    </a>
+                </div>
+            </div>
+        </div>
+        <nav class="header-nav">
+            <div class="container">
+                <ul>
+                    <li><a href="#home" class="active">الرئيسية</a></li>
+                    <li><a href="#movies">الأفلام</a></li>
+                    <li><a href="#series">المسلسلات</a></li>
+                    <li><a href="#trending">الرائج</a></li>
+                    <li><a href="#genres">الأنواع</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section IMDb Style -->
+    <section class="hero-section">
+        <div class="hero-slider">
+            <div class="slide active">
+                <div class="hero-content">
+                    <img src="https://image.tmdb.org/t/p/w1280/8VlFgnc1h4m8DBMEGh7I0cLF5nW.jpg" alt="Dune">
+                    <div class="hero-info">
+                        <h1>Dune: Part Two</h1>
+                        <div class="hero-meta">
+                            <span class="year">2024</span>
+                            <span class="rating"><i class="fas fa-star"></i> 8.7</span>
+                            <span class="genre">خيال علمي</span>
+                        </div>
+                        <p>في عالم الرمال والتوابل، يواصل بول أتريدس رحلته...</p>
+                        <div class="hero-actions">
+                            <button class="btn-watch"><i class="fas fa-play"></i> مشاهدة</button>
+                            <button class="btn-info">المزيد <i class="fas fa-chevron-left"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Trending Section -->
+            <section class="section trending-section">
+                <h2 class="section-title">
+                    <i class="fas fa-fire"></i> الرائج الآن
+                </h2>
+                <div class="trending-grid" id="trendingGrid"></div>
+            </section>
+
+            <!-- Movies Grid IMDb Style -->
+            <section id="movies" class="section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-film"></i> الأفلام المميزة</h2>
+                    <div class="section-filters">
+                        <select id="movieFilter">
+                            <option value="rating">الأعلى تقييماً</option>
+                            <option value="year">الأحدث</option>
+                            <option value="popular">الأكثر شعبية</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="movies-grid" id="moviesGrid"></div>
+            </section>
+
+            <!-- Series Grid -->
+            <section id="series" class="section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-tv"></i> المسلسلات الجديدة</h2>
+                </div>
+                <div class="series-grid" id="seriesGrid"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>رفع فيلم أو مسلسل جديد</h3>
+                <span class="close-modal" onclick="closeUploadModal()">&times;</span>
+            </div>
+            <form id="uploadForm" class="upload-form">
+                <div class="form-group">
+                    <label>العنوان</label>
+                    <input type="text" name="title" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>السنة</label>
+                        <input type="number" name="year" required>
+                    </div>
+                    <div class="form-group">
+                        <label>التقييم</label>
+                        <input type="number" name="rating" min="0" max="10" step="0.1" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>النوع</label>
+                        <select name="genre" required>
+                            <option value="">اختر النوع</option>
+                            <option value="أكشن">أكشن</option>
+                            <option value="دراما">دراما</option>
+                            <option value="خيال علمي">خيال علمي</option>
+                            <option value="كوميدي">كوميدي</option>
+                            <option value="رعب">رعب</option>
+                            <option value="رومانسي">رومانسي</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>النوع</label>
+                        <select name="type" required>
+                            <option value="movie">فيلم</option>
+                            <option value="series">مسلسل</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>رابط الصورة</label>
+                    <input type="url" name="image" placeholder="https://image.tmdb.org/t/p/w500/..." required>
+                </div>
+                <div class="form-group">
+                    <label>الوصف</label>
+                    <textarea name="description" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>رابط المشاهدة</label>
+                    <input type="url" name="watchUrl" placeholder="رابط فيديو المشاهدة">
+                </div>
+                <button type="submit" class="btn-primary">رفع المحتوى</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="admin-panel">
+        <div class="admin-header">
+            <h3><i class="fas fa-crown"></i> لوحة الإدارة</h3>
+            <button onclick="toggleAdmin()" class="close-admin"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="admin-content">
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <i class="fas fa-film"></i>
+                    <span id="moviesCount">0</span> فيلم
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-tv"></i>
+                    <span id="seriesCount">0</span> مسلسل
+                </div>
+            </div>
+            <div class="admin-actions">
+                <button onclick="exportData()" class="btn-secondary">تصدير البيانات</button>
+                <button onclick="importData()" class="btn-secondary">استيراد بيانات</button>
+                <button onclick="clearAllData()" class="btn-danger">حذف الكل</button>
+            </div>
+            <div id="adminContentList"></div>
+        </div>
+    </div>
+
+    <!-- Movie Detail Modal -->
+    <div id="detailModal" class="modal detail-modal">
+        <div class="modal-content detail-content">
+            <span class="close-detail" onclick="closeDetailModal()">&times;</span>
+            <div id="detailContent"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
